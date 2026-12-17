@@ -1,17 +1,17 @@
 class Solution {
-    public int climbStairs(int n) {
-        if (n == 2) {
-            return 2;
-        }
-        if (n == 1) {
+    public static int solve(int n,int[] qb){
+        if(n==0||n==1){
             return 1;
         }
-        int a = 1, b = 2, sum = 0;
-        for (int i = 3; i <= n; i++) {
-            sum = a + b;
-            a = b;
-            b = sum;
+        if(qb[n]!=0){
+            return qb[n];
         }
-        return sum;
+        int ans = solve(n-1,qb)+solve(n-2,qb);
+        qb[n]=ans;
+        return ans;
+    }
+    public int climbStairs(int n) {
+        int ans = solve(n,new int[n+1]);
+        return ans;
     }
 }
